@@ -177,3 +177,8 @@ test('the panel can be driven from the keyboard and keeps line breaks in pasted 
   assert.match(content, /const input = document\.createElement\('textarea'\)/);
   assert.match(content, /PanelUtils\.isSubmitKey\(e\)/);
 });
+
+test('Claude and Grok keep the prompt button outside the composer box', () => {
+  assert.match(content, /function insertButtonForClaude\(button\) \{[\s\S]*?closest\('fieldset'\)[\s\S]*?insertButtonAbove\(button, composerBox\)/);
+  assert.match(content, /function insertButtonForGrok\(button\) \{[\s\S]*?closest\('form'\)[\s\S]*?insertButtonAbove\(button, composerForm\)/);
+});

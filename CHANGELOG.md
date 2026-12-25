@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Starter prompts load at install, so the in-page panel is no longer empty until the popup is opened.
 - The in-page panel follows the browser language on first use instead of always starting in Chinese.
+- On Claude and Grok the prompt button sits above the composer again instead of stretching inside it.
 
 ## [2.0.10] - 2026-10-13
 

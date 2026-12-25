@@ -591,10 +591,25 @@ function applyCenteredButtonStyle(button, options = {}) {
 }
 
 /**
+ * 將按鈕放在輸入框外側上方，避免落入輸入框內部的排版而撐開它
+ */
+function insertButtonAbove(button, target) {
+  applyCenteredButtonStyle(button, { marginBottom: '4px' });
+  target.parentElement.insertBefore(button, target);
+  return true;
+}
+
+/**
  * 嘗試在 Claude 平台插入按鈕
  */
 function insertButtonForClaude(button) {
   const chatInput = findComposer();
+  const fieldset = chatInput?.closest('fieldset');
+  if (fieldset) {
+    const composerBox = [...fieldset.children].find(child => child.contains(chatInput));
+    return insertButtonAbove(button, composerBox);
+  }
+
   const container = chatInput?.closest('div.flex.flex-col.bg-bg-000') || findInputContainer();
   if (!container) return false;
 
@@ -669,6 +684,9 @@ function insertButtonForGrok(button) {
     queryBar.insertBefore(button, queryBar.firstElementChild);
     return true;
   }
+
+  const composerForm = findComposer()?.closest('form');
+  if (composerForm?.parentElement) return insertButtonAbove(button, composerForm);
 
   const container = findInputContainer();
   if (!container?.parentElement) return false;
