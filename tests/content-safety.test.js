@@ -124,7 +124,7 @@ test('promotion link suppresses opener and referrer data', () => {
 
 test('manifest keeps the minimal permission and exposes only local panel CSS', () => {
   assert.deepEqual(manifest.permissions, ['storage']);
-  assert.equal(manifest.version, '2.0.10');
+  assert.equal(manifest.version, '2.1.0');
   assert.deepEqual(manifest.web_accessible_resources[0].resources, ['content.css']);
   assert.ok(manifest.content_scripts[0].js.includes('storage.js'));
 });
@@ -169,4 +169,11 @@ test('panel offers category filters, sorting, duplicates, and remembered variabl
   assert.match(content, /variableHistory\.load\(prompt\.id\)/);
   assert.match(content, /await variableHistory\.save\(promptId, values\)/);
   assert.match(css, /\.prompt-panel-search input \{\s*width: 100%;\s*box-sizing: border-box;/);
+});
+
+test('the panel can be driven from the keyboard and keeps line breaks in pasted values', () => {
+  assert.match(content, /loadPromoBannerWhenReady\(promptPanel\);\s*searchInput\.focus\(\);/);
+  assert.match(content, /\[firstPrompt\] = PromptUtils\.sortPrompts\(getFilteredPrompts\(\), sortMode\)/);
+  assert.match(content, /const input = document\.createElement\('textarea'\)/);
+  assert.match(content, /PanelUtils\.isSubmitKey\(e\)/);
 });

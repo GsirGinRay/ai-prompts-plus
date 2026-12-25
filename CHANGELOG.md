@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-25
+
+### Added
+- Use a prompt without touching the mouse: Alt+P opens the panel with search focused, Enter picks the first result, Enter inserts, Esc goes back or closes.
+- Variable fields accept several lines, so pasted reports and transcripts keep their line breaks (Shift+Enter adds a line).
+
+### Changed
+- Rewrote the 10 starter prompts; every variable now has a usable default. Prompts already saved by existing users are not touched.
+- The community banner waits until prompts have been used 5 times, then appears at most every 30 days (was: first open, then weekly).
+
+### Fixed
+- Starter prompts load at install, so the in-page panel is no longer empty until the popup is opened.
+- The in-page panel follows the browser language on first use instead of always starting in Chinese.
+
 ## [2.0.10] - 2026-10-13
 
 ### Added

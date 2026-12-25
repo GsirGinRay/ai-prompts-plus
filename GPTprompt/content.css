@@ -914,6 +914,21 @@
   box-sizing: border-box;
 }
 
+textarea.prompt-variable-input {
+  display: block;
+  field-sizing: content;
+  max-height: 160px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.prompt-variable-key-hint {
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: #6b7280;
+}
+
 .prompt-variable-input::placeholder {
   color: #9ca3af;
 }

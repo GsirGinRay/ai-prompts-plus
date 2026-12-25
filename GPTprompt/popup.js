@@ -325,10 +325,11 @@ async function handleLoadDefaultPrompts() {
     loadLang = useEnglish ? 'en' : 'zh-TW';
   }
 
+  const defaultPrompts = DefaultPrompts.getDefaultPrompts(loadLang);
   const langLabel = loadLang === 'zh-TW' ? getLocalizedMessage('中文版', 'Chinese') : getLocalizedMessage('英文版', 'English');
   const message = getLocalizedMessage(
-    `要載入 10 個預設提示詞嗎？(${langLabel})\n\n這不會刪除你現有的提示詞，會合併在一起。`,
-    `Load 10 default prompts? (${langLabel} version)\n\nThis will not delete your existing prompts, they will be merged.`
+    `要載入 ${defaultPrompts.length} 個預設提示詞嗎？(${langLabel})\n\n這不會刪除你現有的提示詞，會合併在一起。`,
+    `Load ${defaultPrompts.length} default prompts? (${langLabel} version)\n\nThis will not delete your existing prompts, they will be merged.`
   );
 
   if (!confirm(message)) {
@@ -337,7 +338,6 @@ async function handleLoadDefaultPrompts() {
 
   try {
     const existingPrompts = await StorageManager.getAllPrompts();
-    const defaultPrompts = DefaultPrompts.getDefaultPrompts(loadLang);
 
     const existingKeys = new Set(existingPrompts.map(prompt => `${prompt.name}\u0000${prompt.content}`));
     const newPrompts = defaultPrompts.filter(prompt =>
@@ -633,8 +633,9 @@ function showVariableModal(variables) {
     div.className = 'form-group';
 
     const label = document.createElement('label');
-    const input = document.createElement('input');
-    input.type = 'text';
+    // A textarea keeps the line breaks of pasted reports and transcripts.
+    const input = document.createElement('textarea');
+    input.rows = 1;
     input.id = `var-${index}`;
     input.dataset.variable = variable.name;
     input.dataset.defaultValue = variable.defaultValue || '';
@@ -649,14 +650,14 @@ function showVariableModal(variables) {
 
   // 功能1：使用事件委託，在 container 上監聽 Enter 鍵
   container.onkeydown = function(e) {
-    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) {
+    if (PanelUtils.isSubmitKey(e)) {
       e.preventDefault();
       handleInsertPrompt();
     }
   };
 
   variableModal.style.display = 'flex';
-  const firstInput = container.querySelector('input');
+  const firstInput = container.querySelector('textarea');
   if (firstInput) firstInput.focus();
 
   // 帶入上次填寫的變數值（使用者已經開始輸入的欄位不覆蓋）
@@ -664,7 +665,7 @@ function showVariableModal(variables) {
   variableHistory.load(prompt.id).then(remembered => {
     if (currentInsertingPrompt !== prompt) return;
     const merged = PromptUtils.mergeVariableValues(variables, remembered);
-    container.querySelectorAll('input').forEach(input => {
+    container.querySelectorAll('textarea').forEach(input => {
       if (input.value === input.dataset.defaultValue) input.value = merged[input.dataset.variable];
     });
   });
@@ -676,7 +677,7 @@ function showVariableModal(variables) {
 async function handleInsertPrompt() {
   if (!currentInsertingPrompt) return;
 
-  const inputs = document.querySelectorAll('#variableInputs input');
+  const inputs = document.querySelectorAll('#variableInputs textarea');
   const values = new Map();
 
   for (const input of inputs) {

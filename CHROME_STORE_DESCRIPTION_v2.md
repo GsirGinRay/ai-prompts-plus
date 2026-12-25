@@ -1,4 +1,4 @@
-# Chrome Web Store 商店資料 — v2.0.7
+# Chrome Web Store 商店資料
 
 ## 繁體中文
 
@@ -6,9 +6,15 @@
 跨平台 AI 提示詞管理工具，支援 ChatGPT、Claude、Gemini、Grok、變數預設值、搜尋與雙語介面。
 
 ### 詳細說明
-AI 提示詞+ — 你的 AI 對話效率神器。
+同一套分析，下次只要換個代號。
 
-支援 4 大主流 AI 平台：ChatGPT、Claude、Gemini、Grok。你可以建立自己的提示詞圖書館，快速搜尋、分類、置頂與插入常用模板。
+每次重複用同一段提示詞，你都要找出來、複製、貼上，再逐一改掉裡面的名字。AI 提示詞+ 把會變的地方變成欄位，其他內容固定不動：
+
+1. 在 ChatGPT、Claude、Gemini 或 Grok 按 Alt+P（Mac 為 Ctrl+Shift+P）
+2. 輸入「財報」，按 Enter
+3. 填入「聯發科 2454」，按 Enter
+
+完整提示詞就會放進輸入框，由你檢查後再送出。安裝後內建 10 個範例，馬上能用。
 
 主要功能：
 - 建立、編輯、刪除、分類、搜尋及置頂提示詞
@@ -55,9 +61,15 @@ AI 投資學院+ 免費社群提供涵蓋工作、學習、創作等場景的提
 Cross-platform prompt manager for ChatGPT, Claude, Gemini, and Grok with variables, search, quick insertion, and bilingual UI.
 
 ### Detailed description
-AI Prompts+ — your AI conversation productivity toolkit.
+Run the same analysis next time by changing one word.
 
-Use one prompt library across ChatGPT, Claude, Google Gemini, and Grok. Create, organize, search, and quickly insert reusable templates without repeatedly rewriting the same instructions.
+Reusing a good prompt means finding it, copying it, and changing every name inside it. AI Prompts+ turns the parts that change into fields and leaves the rest alone:
+
+1. Press Alt+P (Ctrl+Shift+P on Mac) in ChatGPT, Claude, Gemini, or Grok
+2. Type "earnings" and press Enter
+3. Type "Apple" and press Enter
+
+The full prompt lands in the composer for you to review and send. 10 starter prompts are ready as soon as you install.
 
 Key features:
 - Create, edit, delete, categorize, search, and pin prompts

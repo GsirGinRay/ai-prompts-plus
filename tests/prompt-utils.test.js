@@ -84,3 +84,15 @@ test('VariableHistory removes the remembered values of a deleted prompt', async 
   assert.deepEqual(await history.load('p2'), { 主題: 'B' });
   assert.deepEqual(Object.keys(store.variableHistory), ['p2']);
 });
+
+test('community promotion waits for real usage and then stays quiet for 30 days', () => {
+  const { shouldShowPromo } = require('../GPTprompt/prompt-utils.js');
+  const day = 24 * 60 * 60 * 1000;
+  const now = 1000 * day;
+  const used = [{ usageCount: 3 }, { usageCount: 2 }];
+  assert.equal(shouldShowPromo({ prompts: [{ usageCount: 4 }], now }), false);
+  assert.equal(shouldShowPromo({ prompts: used, now }), true);
+  assert.equal(shouldShowPromo({ prompts: used, now, lastShown: now - 29 * day }), false);
+  assert.equal(shouldShowPromo({ prompts: used, now, lastShown: now - 30 * day }), true);
+  assert.equal(shouldShowPromo({ prompts: used, now, dismissed: true }), false);
+});

@@ -27,6 +27,16 @@
     return [...prompts].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || compare(a, b));
   }
 
+  const PROMO_MIN_USES = 5;
+  const PROMO_INTERVAL_MS = 30 * 24 * 60 * 60 * 1000;
+
+  /** Promote the community only after the extension has proven useful, at most every 30 days. */
+  function shouldShowPromo({ dismissed, lastShown, prompts, now }) {
+    if (dismissed) return false;
+    const totalUses = prompts.reduce((sum, prompt) => sum + (Number(prompt.usageCount) || 0), 0);
+    return totalUses >= PROMO_MIN_USES && now - (Number(lastShown) || 0) >= PROMO_INTERVAL_MS;
+  }
+
   function getCategories(prompts) {
     const counts = new Map();
     prompts.forEach(prompt => {
@@ -110,6 +120,7 @@
     filterByCategory,
     getCategories,
     mergeVariableValues,
+    shouldShowPromo,
     sortPrompts
   };
   root.PromptUtils = api;

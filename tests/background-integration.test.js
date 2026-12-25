@@ -85,3 +85,55 @@ test('packaged background service starts and responds to prompt.list', async () 
   assert.equal(response.success, true);
   assert.deepEqual(Array.from(response.data), []);
 });
+
+async function installWith(uiLanguage, storedData) {
+  let installListener;
+  const context = vm.createContext({
+    chrome: {
+      commands: { onCommand: { addListener() {} } },
+      i18n: { getUILanguage: () => uiLanguage },
+      runtime: {
+        onInstalled: { addListener(listener) { installListener = listener; } },
+        onMessage: { addListener() {} }
+      },
+      storage: {
+        local: {
+          async get(keys) {
+            return Object.fromEntries([keys].flat().map(key => [key, storedData[key]]));
+          },
+          async set(updates) { Object.assign(storedData, updates); }
+        }
+      }
+    },
+    crypto,
+    TextEncoder
+  });
+  const load = file => vm.runInContext(fs.readFileSync(path.join(extensionRoot, file), 'utf8'), context);
+  context.importScripts = (...files) => files.forEach(load);
+  load('background.js');
+  await installListener({ reason: 'install' });
+  return storedData;
+}
+
+test('a fresh install seeds starter prompts that can be inserted without filling anything in', async () => {
+  const { parseVariables } = require('../GPTprompt/variable-utils.js');
+  for (const [uiLanguage, language, name] of [['zh-TW', 'zh-TW', '財報重點拆解'], ['fr', 'en', 'Earnings Report Breakdown']]) {
+    const stored = await installWith(uiLanguage, {});
+    assert.equal(stored.language, language);
+    assert.equal(stored.defaultPromptsLoaded, true);
+    assert.equal(stored.prompts.length, 10);
+    assert.equal(stored.prompts[0].name, name);
+    assert.equal(new Set(stored.prompts.map(prompt => prompt.id)).size, 10);
+    for (const prompt of stored.prompts) {
+      const variables = parseVariables(prompt.content);
+      assert.ok(variables.length > 0, prompt.name);
+      assert.ok(variables.every(variable => variable.defaultValue), prompt.name);
+    }
+  }
+});
+
+test('install never replaces prompts or a language that already exist', async () => {
+  const stored = await installWith('en', { language: 'zh-TW', prompts: [{ id: 'mine' }] });
+  assert.deepEqual(stored.prompts, [{ id: 'mine' }]);
+  assert.equal(stored.language, 'zh-TW');
+});

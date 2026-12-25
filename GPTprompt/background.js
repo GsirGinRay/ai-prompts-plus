@@ -1,15 +1,27 @@
 /** Background service worker: serializes every prompt collection operation. */
-importScripts('prompt-store.js');
+importScripts('prompt-store.js', 'default-prompts.js');
 
 let promptOperationQueue = Promise.resolve();
 
 chrome.runtime.onInstalled.addListener(async details => {
-  if (details.reason === 'install') await initializeStorage();
+  if (details.reason === 'install') await enqueuePromptOperation(initializeStorage);
 });
 
+/** Seed the starter prompts at install time so the in-page panel is never empty on first use. */
 async function initializeStorage() {
-  const result = await chrome.storage.local.get('prompts');
-  if (!Array.isArray(result.prompts)) await chrome.storage.local.set({ prompts: [] });
+  const stored = await chrome.storage.local.get(['prompts', 'language', 'defaultPromptsLoaded']);
+  const language = stored.language || (chrome.i18n.getUILanguage().startsWith('zh') ? 'zh-TW' : 'en');
+  const prompts = Array.isArray(stored.prompts) ? stored.prompts : [];
+  const updates = { language, prompts };
+
+  if (!prompts.length && !stored.defaultPromptsLoaded) {
+    const jsonData = JSON.stringify({ prompts: DefaultPrompts.getDefaultPrompts(language) });
+    updates.prompts = PromptStore.applyOperation([], 'prompt.import', { jsonData }, {
+      generateId: generatePromptId
+    }).prompts;
+    updates.defaultPromptsLoaded = true;
+  }
+  await chrome.storage.local.set(updates);
 }
 
 function enqueuePromptOperation(operation) {

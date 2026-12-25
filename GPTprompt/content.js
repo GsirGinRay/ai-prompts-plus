@@ -124,6 +124,7 @@ const i18nMessages = {
     expandPanel: '放大面板',
     collapsePanel: '縮小面板',
     promptPreview: '提示詞預覽',
+    variableKeyHint: 'Enter 插入・Shift+Enter 換行・Esc 返回',
     prompts: '提示詞',
     openPromptManager: '開啟提示詞管理器（快捷鍵 {shortcut}）',
     allCategories: '全部',
@@ -195,6 +196,7 @@ const i18nMessages = {
     expandPanel: 'Expand panel',
     collapsePanel: 'Shrink panel',
     promptPreview: 'Prompt preview',
+    variableKeyHint: 'Enter to insert · Shift+Enter for a new line · Esc to go back',
     prompts: 'Prompts',
     openPromptManager: 'Open Prompt Manager (shortcut {shortcut})',
     allCategories: 'All',
@@ -285,6 +287,8 @@ async function initLanguage() {
     const result = await chrome.storage.local.get('language');
     if (result.language) {
       currentLang = result.language;
+    } else {
+      currentLang = navigator.language?.startsWith('zh') ? 'zh-TW' : 'en';
     }
   } catch (error) {
   }
@@ -456,34 +460,20 @@ function showNotification(message, type = 'success') {
 
 /**
  * 檢查是否應該顯示推廣橫幅
- * 規則：首次安裝顯示，之後每週顯示一次，除非用戶選擇「不再提醒」
+ * 規則：累積使用 5 次後才顯示，之後最多每 30 天一次，除非用戶選擇「不再提醒」
  */
 async function shouldShowPromoBanner() {
   try {
-    const result = await chrome.storage.local.get(['promoDismissed', 'promoLastShown', 'promoFirstInstall']);
-
-    // 如果用戶已選擇「不再提醒」，則不顯示
-    if (result.promoDismissed) {
-      return false;
-    }
-
+    const result = await chrome.storage.local.get(['promoDismissed', 'promoLastShown']);
     const now = Date.now();
-    const oneWeek = 7 * 24 * 60 * 60 * 1000; // 7 天
-
-    // 首次安裝（沒有 promoFirstInstall 記錄）
-    if (!result.promoFirstInstall) {
-      await chrome.storage.local.set({ promoFirstInstall: now, promoLastShown: now });
-      return true;
-    }
-
-    // 檢查是否超過一週
-    const lastShown = result.promoLastShown || 0;
-    if (now - lastShown >= oneWeek) {
-      await chrome.storage.local.set({ promoLastShown: now });
-      return true;
-    }
-
-    return false;
+    const show = PromptUtils.shouldShowPromo({
+      dismissed: result.promoDismissed,
+      lastShown: result.promoLastShown,
+      prompts: promptsData,
+      now
+    });
+    if (show) await chrome.storage.local.set({ promoLastShown: now });
+    return show;
   } catch (error) {
     return false;
   }
@@ -948,14 +938,27 @@ async function createPromptPanel() {
       refreshPromptList(getFilteredPrompts());
     }, 80);
   });
-  // 按下 Enter 鍵時，如果只有一個結果，直接使用該提示詞
+  // 按下 Enter 鍵時，直接使用列表中的第一個提示詞
   searchInput.addEventListener('keydown', (e) => {
     if (PanelUtils.isConfirmKey(e)) {
-      const filtered = getFilteredPrompts();
-      if (filtered.length === 1) {
-        usePrompt(filtered[0]);
-      }
+      e.preventDefault();
+      const [firstPrompt] = PromptUtils.sortPrompts(getFilteredPrompts(), sortMode);
+      if (firstPrompt) usePrompt(firstPrompt);
     }
+  });
+
+  // Esc：填寫變數時返回列表，在列表時關閉面板；編輯中的內容不會因此遺失
+  promptPanel.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || e.isComposing || activePromptAction) return;
+    if (getPanelElement('.prompt-add-panel')) return;
+    const backButton = getPanelElement('.prompt-variable-panel .prompt-back-btn');
+    if (backButton) {
+      backButton.click();
+      searchInput.focus();
+      return;
+    }
+    togglePromptPanel();
+    findComposer()?.focus();
   });
 
   promptPanel.querySelector('.prompt-category-chips').addEventListener('click', event => {
@@ -976,6 +979,7 @@ async function createPromptPanel() {
   renderCategoryChips();
   bindPromptItemEvents();
   loadPromoBannerWhenReady(promptPanel);
+  searchInput.focus();
 }
 
 async function loadSortMode() {
@@ -1360,7 +1364,10 @@ function showPromptActionPanel(prompt) {
       }
     }
   }
-  actionPanel.querySelector('.prompt-insert-btn').addEventListener('click', completeAction);
+  const insertButton = actionPanel.querySelector('.prompt-insert-btn');
+  insertButton.addEventListener('click', completeAction);
+  // 鍵盤操作時，再按一次 Enter 即可插入
+  insertButton.focus();
 }
 
 /**
@@ -1386,6 +1393,7 @@ function showVariableInputPanel(prompt, variables) {
       <h4>${escapeHtml(prompt.name)}</h4>
     </div>
     <div class="prompt-variable-inputs"></div>
+    <div class="prompt-variable-key-hint">${t('variableKeyHint')}</div>
     <div class="prompt-variable-preview-label">${t('promptPreview')}</div>
     <div class="prompt-action-preview prompt-variable-full-preview"></div>
     <div class="prompt-variable-actions">
@@ -1397,11 +1405,12 @@ function showVariableInputPanel(prompt, variables) {
   variables.forEach(variable => {
     const group = document.createElement('div');
     const label = document.createElement('label');
-    const input = document.createElement('input');
+    // textarea 才能保留貼上內容（財報、逐字稿）的換行
+    const input = document.createElement('textarea');
 
     group.className = 'prompt-variable-group';
     label.textContent = variable.name;
-    input.type = 'text';
+    input.rows = 1;
     input.className = 'prompt-variable-input';
     input.dataset.variable = variable.name;
     input.dataset.defaultValue = variable.defaultValue || '';
@@ -1453,7 +1462,7 @@ function showVariableInputPanel(prompt, variables) {
   inputs.forEach(input => {
     // Enter 鍵送出
     input.addEventListener('keydown', (e) => {
-      if (PanelUtils.isConfirmKey(e)) {
+      if (PanelUtils.isSubmitKey(e)) {
         e.preventDefault();
         insertVariablePrompt();
       }
@@ -1463,7 +1472,12 @@ function showVariableInputPanel(prompt, variables) {
   // 聚焦第一個輸入框
   const firstInput = variablePanel.querySelector('.prompt-variable-input');
   if (firstInput) {
-    setTimeout(() => { if (firstInput.isConnected) firstInput.focus(); }, 100);
+    // 全選預設值，直接輸入即可取代
+    setTimeout(() => {
+      if (!firstInput.isConnected) return;
+      firstInput.focus();
+      firstInput.select();
+    }, 100);
   }
 }
 
@@ -1494,7 +1508,7 @@ async function insertVariablePrompt() {
   }
 
   activePromptAction = true;
-  variablePanel.querySelectorAll('button, input').forEach(element => { element.disabled = true; });
+  variablePanel.querySelectorAll('button, textarea').forEach(element => { element.disabled = true; });
   try {
     const promptId = currentPrompt.id;
     const finalContent = VariableUtils.replaceVariables(currentPrompt.content, values);
@@ -1506,7 +1520,7 @@ async function insertVariablePrompt() {
   } finally {
     activePromptAction = false;
     if (variablePanel.isConnected) {
-      variablePanel.querySelectorAll('button, input').forEach(element => { element.disabled = false; });
+      variablePanel.querySelectorAll('button, textarea').forEach(element => { element.disabled = false; });
     }
   }
 }

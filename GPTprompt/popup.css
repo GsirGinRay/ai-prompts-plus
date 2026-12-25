@@ -559,6 +559,12 @@ body {
   gap: 16px;
 }
 
+#variableInputs textarea {
+  min-height: 0;
+  max-height: 160px;
+  field-sizing: content;
+}
+
 /* 滾動條樣式 */
 .prompt-list::-webkit-scrollbar,
 .modal-body::-webkit-scrollbar {

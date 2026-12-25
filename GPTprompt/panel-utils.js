@@ -104,6 +104,11 @@
     return event?.key === 'Enter' && !event.isComposing && event.keyCode !== 229;
   }
 
+  /** Enter confirms a multi-line field; Shift+Enter stays a newline. */
+  function isSubmitKey(event) {
+    return isConfirmKey(event) && !event.shiftKey;
+  }
+
   function filterPrompts(prompts, query) {
     const normalizedQuery = typeof query === 'string' ? query.trim().toLocaleLowerCase() : '';
     if (!normalizedQuery) return prompts;
@@ -121,7 +126,7 @@
     return { items, remaining: Math.max(0, prompts.length - start - items.length) };
   }
 
-  const api = { calculatePanelPosition, filterPrompts, getPromptBatch, isolateHostEvents, isConfirmKey, mountPanel, runPromptAction, shieldKeyboardFromHost };
+  const api = { calculatePanelPosition, filterPrompts, getPromptBatch, isolateHostEvents, isConfirmKey, isSubmitKey, mountPanel, runPromptAction, shieldKeyboardFromHost };
   root.PanelUtils = api;
 
   if (typeof module !== 'undefined' && module.exports) {

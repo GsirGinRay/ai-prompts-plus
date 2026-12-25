@@ -1,483 +1,286 @@
 /**
- * 預設提示詞模板
- * 根據用戶語言自動載入對應版本
+ * Starter prompts, seeded at install time by background.js and reloadable from the popup.
+ * Every variable has a usable default, so a new user can insert any of them right away.
  */
-
 const DefaultPrompts = {
   'zh-TW': [
     {
-      id: 'seo_article_zh',
-      name: 'SEO 文章撰寫',
-      category: '寫作',
-      content: `請幫我撰寫一篇關於 [主題] 的 SEO 優化文章。
+      name: '財報重點拆解',
+      pinned: true,
+      category: '投資研究',
+      content: `請拆解 [公司或代號|台積電 2330] 最新一季財報。
 
-目標關鍵字：[關鍵字]
-目標受眾：[受眾]
-文章長度：約 [字數] 字
-語氣風格：[語氣]
+資料來源：[財報內容|使用我附上的檔案；如果沒有附件，請先告訴我需要哪些資料，不要直接分析]
 
-請確保文章包含：
-1. 吸引人的標題（包含關鍵字）
-2. 清晰的段落結構（使用 H2、H3 標題）
-3. 適當的關鍵字密度（2-3%）
-4. 實用的內容價值
-5. 明確的 Call-to-Action`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+規則：
+- 數字只能取自上述資料，並標明出處（頁碼或段落）。資料沒有的就寫「資料未提供」，不要推估。
+- 事實和你的推論分開寫。
+
+請依序輸出：
+1. 一句話結論：這季比上季好、差不多，還是變差？
+2. 表格：營收、毛利率、營業利益率、EPS 的本期、上期、去年同期與變動幅度。
+3. 變動最大的 3 個項目，以及公司自己的解釋。
+4. 公司對下一季的說法，附原句。
+5. 我接下來最該追問的 3 個問題。`
     },
     {
-      id: 'code_review_zh',
-      name: '程式碼審查',
-      category: '程式設計',
-      content: `請幫我審查以下 [程式語言] 程式碼，重點關注：
+      name: '個股多空對照',
+      category: '投資研究',
+      content: `我正在研究 [公司或代號|台積電 2330]，目前的想法是：[我的看法|還沒有看法]。
 
-1. 程式碼品質和可讀性
-2. 潛在的 bug 或錯誤
-3. 效能優化建議
-4. 安全性問題
-5. 最佳實踐建議
-6. 是否符合 [程式語言] 的慣例
+請不要附和我，也不要給買賣建議。幫我把正反兩面看清楚：
+1. 看多的 3 個最強理由，每個附上可以驗證的數據或事件。
+2. 看空的 3 個最強理由，同樣附上可驗證的依據。
+3. 雙方真正的分歧點是哪一個假設？
+4. 接下來 [觀察期間|3 個月] 內，出現什麼訊號代表看多錯了？什麼訊號代表看空錯了？
 
-程式碼：
-[程式碼內容]
-
-請提供具體的改善建議和修改後的程式碼。`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+引用數據請註明日期與來源；無法確認的請標示「待查證」。`
     },
     {
-      id: 'social_media_post_zh',
-      name: '社群媒體貼文',
-      category: '行銷',
-      content: `請為 [平台] 撰寫一則關於 [主題] 的社群媒體貼文。
+      name: '新聞影響判讀',
+      category: '投資研究',
+      content: `請幫我判讀這則新聞：
 
-目標受眾：[受眾]
-貼文語氣：[語氣]
-字數限制：[字數]
+[新聞內容或網址|使用我接下來貼上的新聞；如果還沒貼，請先向我要]
 
-請包含：
-- 吸引人的開頭（前 3 秒抓住注意力）
-- 清晰的價值主張
-- 3-5 個相關標籤建議
-- 強而有力的行動呼籲（CTA）
-
-如果是 Instagram，請加上表情符號增加視覺吸引力。`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. 用兩句話說明發生了什麼事，去掉形容詞。
+2. 哪些是已發生的事實？哪些是預測、傳聞或公司說法？
+3. 直接受影響的產業與公司是誰？影響的是營收、成本，還是只有市場情緒？
+4. 這件事是新消息，還是市場早就知道？說明你的判斷依據。
+5. 要確認真假，我該去查哪一份原始資料？`
     },
     {
-      id: 'email_writer_zh',
-      name: '商業郵件撰寫',
-      category: '商務',
-      content: `請幫我撰寫一封專業的商業郵件。
+      name: '長文抓重點',
+      category: '閱讀學習',
+      content: `請幫我讀完以下內容，讓我用 1 分鐘決定要不要看原文。
 
-收件人：[收件人]
-主旨：[主旨]
-目的：[郵件目的]
-語氣：[正式/友善/說服]
+[內容|使用我附上的檔案或接下來貼上的文字；如果還沒提供，請先向我要]
 
-背景資訊：
-[背景說明]
-
-請確保郵件：
-1. 主旨明確且吸引人
-2. 開頭有禮貌的問候
-3. 內容清晰、簡潔、有條理
-4. 包含明確的行動要求
-5. 結尾專業且友善`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. 作者最想說的一件事（一句話）。
+2. 支持這件事的 3 個關鍵論點，附原文位置。
+3. 最值得記住的數字或例子。
+4. 作者沒講清楚或證據不足的地方。
+5. 建議我看全文、只看哪一段，還是不用看？說明理由。`
     },
     {
-      id: 'data_analysis_zh',
-      name: '數據分析報告',
-      category: '分析',
-      content: `請幫我分析以下數據並撰寫報告。
+      name: '用白話教我',
+      category: '閱讀學習',
+      content: `請教會我 [主題|殖利率倒掛]。我的程度是 [程度|完全沒學過]。
 
-數據主題：[主題]
-數據期間：[時間範圍]
-關注指標：[關鍵指標]
-
-數據：
-[貼上數據或描述]
-
-請提供：
-1. 數據摘要（主要發現）
-2. 趨勢分析（上升/下降/穩定）
-3. 異常值說明
-4. 可能的原因分析
-5. 具體的行動建議
-6. 視覺化建議（圖表類型）`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. 先用一句國中生聽得懂的話說明。
+2. 舉一個生活中的例子，再舉一個真實例子。
+3. 說明最多人誤會的地方，以及為什麼會誤會。
+4. 出 3 題小測驗，一次只問一題，等我回答後再告訴我對錯與原因。`
     },
     {
-      id: 'translation_polish_zh',
-      name: '翻譯與潤飾',
-      category: '語言',
-      content: `請將以下 [來源語言] 文字翻譯成 [目標語言]，並進行潤飾。
+      name: '會議記錄變待辦',
+      category: '工作效率',
+      content: `請把以下會議內容整理成可以直接發給同事的記錄。
 
-翻譯類型：[商業/技術/文學/日常]
-語氣要求：[正式/口語/專業]
+[會議記錄或逐字稿|使用我附上的檔案或接下來貼上的文字；如果還沒提供，請先向我要]
 
-原文：
-[原文內容]
-
-要求：
-1. 保持原意準確
-2. 符合目標語言的習慣用法
-3. 注意文化差異
-4. 術語翻譯一致
-5. 提供翻譯說明（如有特殊處理）`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+輸出格式：
+1. 結論：這場會議決定了什麼（最多 3 點）。
+2. 待辦表格：事項、負責人、期限。沒有提到的欄位寫「未定」，不要自己猜。
+3. 還沒有結論、需要再討論的事。
+4. 如果有前後矛盾或聽不清楚的地方，列出來讓我確認。`
     },
     {
-      id: 'learning_tutor_zh',
-      name: '學習輔導教師',
-      category: '教育',
-      content: `請擔任 [科目] 的學習輔導教師，幫我理解以下主題。
+      name: '難回的訊息幫我回',
+      category: '工作效率',
+      content: `請幫我回覆這則訊息：
 
-主題：[主題名稱]
-我的程度：[初學者/中級/進階]
-學習目標：[具體目標]
+[對方的訊息|使用我接下來貼上的訊息；如果還沒貼，請先向我要]
 
-我的問題：
-[具體問題]
+我想達成的結果：[目的|婉拒，但保留之後合作的機會]
+對方是：[對象|合作廠商]
 
-請：
-1. 用簡單易懂的方式解釋
-2. 提供實際例子
-3. 指出常見錯誤
-4. 給予練習建議
-5. 推薦延伸學習資源`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+請給我 2 個版本：一個溫和、一個直接。
+- 每版不超過 120 字，像真人說話，不要客套的開場白。
+- 不要替我承諾任何我沒說過的事。
+- 最後提醒我，這樣回最可能引起什麼誤會。`
     },
     {
-      id: 'brainstorm_zh',
-      name: '創意發想助手',
-      category: '創意',
-      content: `我需要針對 [主題] 進行創意發想。
+      name: '幫我的計畫挑毛病',
+      category: '工作效率',
+      content: `這是我的計畫：
 
-專案類型：[產品/服務/活動/內容]
-目標受眾：[受眾]
-限制條件：[預算/時間/資源限制]
-期望方向：[創新/實用/有趣]
+[計畫內容|使用我接下來描述的計畫；如果還沒提供，請先向我要]
 
-請幫我：
-1. 產生 10 個創意點子
-2. 每個點子都要有簡短說明
-3. 標註執行難度（簡單/中等/困難）
-4. 列出潛在優勢
-5. 指出可能的挑戰
+請假設半年後這個計畫失敗了，倒推原因：
+1. 最可能的 3 個失敗原因，依可能性排序。
+2. 每個原因最早會出現什麼警訊？
+3. 現在花最少力氣就能降低風險的做法是什麼？
+4. 我有哪個假設還沒驗證，卻當成事實？
+5. 如果只能先做一件事，應該做什麼？
 
-請優先考慮創新且可執行的想法。`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+請直接說問題，不用先稱讚。`
     },
     {
-      id: 'meeting_summary_zh',
-      name: '會議記錄整理',
-      category: '商務',
-      content: `請幫我整理以下會議記錄。
+      name: '翻譯成自然的語氣',
+      category: '工作效率',
+      content: `請把以下文字翻譯成 [目標語言|英文]，用在 [使用情境|工作 Email]。
 
-會議主題：[主題]
-會議日期：[日期]
-參與人員：[人員]
+[原文|使用我接下來貼上的文字；如果還沒貼，請先向我要]
 
-會議原始記錄：
-[貼上會議記錄或錄音逐字稿]
-
-請整理成：
-1. 會議摘要（100 字內）
-2. 討論重點（條列式）
-3. 決議事項（明確的行動）
-4. 待辦事項（負責人 + 期限）
-5. 下次會議議程建議`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+- 翻成當地人真的會說的話，不要逐字翻。
+- 人名、數字、專有名詞保持正確。
+- 先給完整譯文，再列出最多 3 個你刻意調整的地方與原因。`
     },
     {
-      id: 'product_description_zh',
-      name: '產品描述文案',
-      category: '行銷',
-      content: `請為以下產品撰寫吸引人的描述文案。
+      name: 'Excel 公式產生器',
+      category: '工作效率',
+      content: `請幫我寫 [工具|Excel] 公式。
 
-產品名稱：[產品名稱]
-產品類型：[類型]
-目標客群：[客群]
-主要功能：[核心功能]
-競爭優勢：[優勢]
+我想做到：[需求|A 欄是日期、B 欄是金額，算出每個月的總和]
 
-請撰寫：
-1. 產品標題（吸引眼球）
-2. 簡短描述（30 字內）
-3. 詳細說明（100-150 字）
-4. 3-5 個核心賣點（bullet points）
-5. 購買理由（為什麼現在就該買）
-6. Call-to-Action 文案`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. 先給可以直接貼上的公式，說明要貼在哪一格。
+2. 用一句話解釋它怎麼運作。
+3. 提醒我遇到空白、文字或錯誤值時會怎樣。
+4. 如果需求有兩種理解方式，先問我，不要猜。`
     }
   ],
 
   'en': [
     {
-      id: 'seo_article_en',
-      name: 'SEO Article Writing',
-      category: 'Writing',
-      content: `Please write an SEO-optimized article about [topic].
+      name: 'Earnings Report Breakdown',
+      pinned: true,
+      category: 'Investing',
+      content: `Break down the latest quarterly earnings of [company or ticker|NVIDIA (NVDA)].
 
-Target Keyword: [keyword]
-Target Audience: [audience]
-Word Count: approximately [word_count] words
-Tone: [tone]
+Source: [report text|use the file I attached; if there is none, tell me what you need before analyzing anything]
 
-Please ensure the article includes:
-1. Compelling title (with keyword)
-2. Clear paragraph structure (use H2, H3 headings)
-3. Appropriate keyword density (2-3%)
-4. Valuable and practical content
-5. Clear Call-to-Action`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+Rules:
+- Use only numbers found in the source and cite the page or section. If something is missing, write "not provided" instead of estimating.
+- Keep facts and your own inferences separate.
+
+Give me:
+1. A one-sentence verdict: better, flat, or worse than last quarter?
+2. A table of revenue, gross margin, operating margin, and EPS: this quarter, last quarter, a year ago, and the change.
+3. The 3 biggest changes and how management explains them.
+4. Management's guidance, quoted.
+5. The 3 questions I should ask next.`
     },
     {
-      id: 'code_review_en',
-      name: 'Code Review',
-      category: 'Programming',
-      content: `Please review the following [programming_language] code, focusing on:
+      name: 'Bull vs. Bear Case',
+      category: 'Investing',
+      content: `I am researching [company or ticker|NVIDIA (NVDA)]. My current view: [my view|no view yet].
 
-1. Code quality and readability
-2. Potential bugs or errors
-3. Performance optimization suggestions
-4. Security issues
-5. Best practice recommendations
-6. Compliance with [programming_language] conventions
+Do not agree with me by default, and do not give buy or sell advice. Show me both sides:
+1. The 3 strongest bull arguments, each with verifiable data or events.
+2. The 3 strongest bear arguments, held to the same standard.
+3. The single assumption the two sides really disagree on.
+4. Over the next [time frame|3 months], what would prove the bulls wrong? What would prove the bears wrong?
 
-Code:
-[code_content]
-
-Please provide specific improvement suggestions and refactored code.`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+Give dates and sources for all data, and mark anything unconfirmed as "to verify".`
     },
     {
-      id: 'social_media_post_en',
-      name: 'Social Media Post',
-      category: 'Marketing',
-      content: `Please write a social media post about [topic] for [platform].
+      name: 'News Impact Check',
+      category: 'Investing',
+      content: `Help me make sense of this news:
 
-Target Audience: [audience]
-Post Tone: [tone]
-Character Limit: [character_limit]
+[news text or link|use the article I paste next; if I have not pasted one, ask me for it]
 
-Please include:
-- Attention-grabbing opening (hook in first 3 seconds)
-- Clear value proposition
-- 3-5 relevant hashtag suggestions
-- Strong Call-to-Action (CTA)
-
-For Instagram, add emojis for visual appeal.`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. Say what happened in two sentences, without adjectives.
+2. What is confirmed fact, and what is a forecast, rumor, or company claim?
+3. Which industries and companies are directly affected? Is it revenue, cost, or only sentiment?
+4. Is this new, or did the market already know? Explain your reasoning.
+5. Which primary source should I check to verify it?`
     },
     {
-      id: 'email_writer_en',
-      name: 'Business Email Writer',
-      category: 'Business',
-      content: `Please help me write a professional business email.
+      name: 'Is This Worth Reading?',
+      category: 'Learning',
+      content: `Read the following so I can decide in one minute whether to read the original.
 
-Recipient: [recipient]
-Subject: [subject]
-Purpose: [purpose]
-Tone: [formal/friendly/persuasive]
+[content|use the file I attached or the text I paste next; if there is none, ask me for it]
 
-Background Information:
-[background]
-
-Please ensure the email:
-1. Has a clear and compelling subject line
-2. Opens with a polite greeting
-3. Is clear, concise, and well-organized
-4. Contains a specific call-to-action
-5. Closes professionally and courteously`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. The one thing the author most wants to say, in one sentence.
+2. The 3 key supporting points, with their location in the text.
+3. The number or example most worth remembering.
+4. Where the author is vague or short on evidence.
+5. Should I read all of it, one section, or none of it? Say why.`
     },
     {
-      id: 'data_analysis_en',
-      name: 'Data Analysis Report',
-      category: 'Analysis',
-      content: `Please analyze the following data and write a report.
+      name: 'Teach Me in Plain English',
+      category: 'Learning',
+      content: `Teach me [topic|the inverted yield curve]. My level: [level|complete beginner].
 
-Data Topic: [topic]
-Time Period: [time_range]
-Key Metrics: [metrics]
-
-Data:
-[paste data or description]
-
-Please provide:
-1. Data summary (key findings)
-2. Trend analysis (rising/declining/stable)
-3. Outlier explanations
-4. Potential cause analysis
-5. Specific actionable recommendations
-6. Visualization suggestions (chart types)`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. Start with one sentence a 12-year-old would understand.
+2. Give one everyday example, then one real-world example.
+3. Explain what most people get wrong about it, and why.
+4. Quiz me with 3 questions, one at a time. Wait for my answer before telling me whether I was right.`
     },
     {
-      id: 'translation_polish_en',
-      name: 'Translation & Polish',
-      category: 'Language',
-      content: `Please translate the following text from [source_language] to [target_language] and polish it.
+      name: 'Meeting Notes to Action Items',
+      category: 'Work',
+      content: `Turn this meeting into notes I can send to the team as is.
 
-Translation Type: [business/technical/literary/casual]
-Tone Requirement: [formal/conversational/professional]
+[notes or transcript|use the file I attached or the text I paste next; if there is none, ask me for it]
 
-Original Text:
-[original_content]
-
-Requirements:
-1. Maintain accurate meaning
-2. Follow target language conventions
-3. Consider cultural differences
-4. Ensure consistent terminology
-5. Provide translation notes (if any special handling)`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+Format:
+1. Decisions made (3 at most).
+2. Action table: task, owner, deadline. Write "TBD" for anything not mentioned; do not guess.
+3. Open questions that still need discussion.
+4. Anything contradictory or unclear that I should confirm.`
     },
     {
-      id: 'learning_tutor_en',
-      name: 'Learning Tutor',
-      category: 'Education',
-      content: `Please act as a tutor for [subject] and help me understand the following topic.
+      name: 'Reply to a Tricky Message',
+      category: 'Work',
+      content: `Help me reply to this message:
 
-Topic: [topic_name]
-My Level: [beginner/intermediate/advanced]
-Learning Goal: [specific_goal]
+[their message|use the message I paste next; if I have not pasted one, ask me for it]
 
-My Question:
-[specific_question]
+What I want to achieve: [goal|decline, but keep the door open]
+Who they are: [recipient|a vendor]
 
-Please:
-1. Explain in simple, understandable terms
-2. Provide practical examples
-3. Point out common mistakes
-4. Suggest practice exercises
-5. Recommend additional learning resources`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+Give me 2 versions: one gentle, one direct.
+- Under 100 words each. Sound like a person and skip the filler opening.
+- Do not promise anything I have not said.
+- End by telling me how this reply is most likely to be misread.`
     },
     {
-      id: 'brainstorm_en',
-      name: 'Creative Brainstorming',
-      category: 'Creativity',
-      content: `I need creative ideas for [topic].
+      name: 'Poke Holes in My Plan',
+      category: 'Work',
+      content: `Here is my plan:
 
-Project Type: [product/service/event/content]
-Target Audience: [audience]
-Constraints: [budget/time/resource_constraints]
-Desired Direction: [innovative/practical/fun]
+[plan|use the plan I describe next; if I have not described one, ask me for it]
 
-Please help me:
-1. Generate 10 creative ideas
-2. Provide brief description for each
-3. Mark execution difficulty (easy/medium/hard)
-4. List potential advantages
-5. Identify possible challenges
+Assume it is six months from now and the plan failed. Work backwards:
+1. The 3 most likely causes, ranked by likelihood.
+2. The earliest warning sign of each.
+3. The cheapest thing I can do now to reduce each risk.
+4. Which assumption am I treating as fact without having tested it?
+5. If I can do only one thing first, what should it be?
 
-Please prioritize innovative yet executable ideas.`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+Go straight to the problems; skip the praise.`
     },
     {
-      id: 'meeting_summary_en',
-      name: 'Meeting Minutes Summary',
-      category: 'Business',
-      content: `Please help me organize the following meeting minutes.
+      name: 'Natural Translation',
+      category: 'Work',
+      content: `Translate the following into [target language|Spanish] for [context|a work email].
 
-Meeting Topic: [topic]
-Meeting Date: [date]
-Participants: [participants]
+[original text|use the text I paste next; if I have not pasted any, ask me for it]
 
-Original Meeting Notes:
-[paste meeting notes or transcript]
-
-Please organize into:
-1. Meeting summary (within 100 words)
-2. Discussion highlights (bullet points)
-3. Decisions made (specific actions)
-4. Action items (assignee + deadline)
-5. Next meeting agenda suggestions`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+- Write what a native speaker would actually say, not a word-for-word version.
+- Keep names, numbers, and technical terms accurate.
+- Give the full translation first, then up to 3 things you deliberately changed and why.`
     },
     {
-      id: 'product_description_en',
-      name: 'Product Description Copy',
-      category: 'Marketing',
-      content: `Please write compelling product description copy for the following product.
+      name: 'Spreadsheet Formula Builder',
+      category: 'Work',
+      content: `Write a formula for [tool|Excel].
 
-Product Name: [product_name]
-Product Type: [type]
-Target Customer: [customer]
-Main Features: [core_features]
-Competitive Advantage: [advantage]
+What I need: [goal|column A has dates, column B has amounts; total the amounts by month]
 
-Please write:
-1. Product title (attention-grabbing)
-2. Short description (within 30 words)
-3. Detailed description (100-150 words)
-4. 3-5 core selling points (bullet points)
-5. Reasons to buy (why buy now)
-6. Call-to-Action copy`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      usageCount: 0
+1. Give me the formula ready to paste, and say which cell it goes in.
+2. Explain how it works in one sentence.
+3. Tell me what happens with blanks, text, or error values.
+4. If my request can be read two ways, ask me instead of guessing.`
     }
   ],
 
-  /**
-   * 根據語言獲取預設提示詞
-   */
+  /** Any Chinese locale gets the Traditional Chinese set; everything else gets English. */
   getDefaultPrompts(lang) {
-    // 如果是中文（繁體或簡體），返回中文版本
-    if (lang.startsWith('zh')) {
-      return this['zh-TW'];
-    }
-    // 其他語言都返回英文版本
-    return this['en'];
-  },
-
-  /**
-   * 根據瀏覽器語言自動獲取
-   */
-  getByBrowserLanguage() {
-    const browserLang = navigator.language || navigator.userLanguage || 'en';
-    return this.getDefaultPrompts(browserLang);
+    return String(lang || '').startsWith('zh') ? this['zh-TW'] : this['en'];
   }
 };
-

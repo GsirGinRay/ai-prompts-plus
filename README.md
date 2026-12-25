@@ -1,109 +1,127 @@
 # AI 提示詞+ / AI Prompts+
 
-**AI 投資學院+ 官方推薦工具 / Recommended by AI Investment Academy+**
+**同一套分析，下次只要換個代號。**
+在 ChatGPT、Claude、Gemini、Grok 的輸入框旁，直接叫出你的提示詞。
 
-Version 2.0.10
+[**安裝到 Chrome（免費）**](https://chromewebstore.google.com/detail/ai-%E6%8F%90%E7%A4%BA%E8%A9%9E%2B/dpdaigiggolhaicbejodcglmmifenlaf) · [English](#english) · [隱私權政策](#privacy-policy)
 
-[繁體中文](#繁體中文) · [English](#english) · [Privacy Policy](#privacy-policy)
+![按 Alt+P 搜尋「財報」，填入聯發科 2454，按 Enter 插入](screenshot/zh-tw-demo.gif)
 
 ## 繁體中文
 
-AI 提示詞+ 是一款支援 ChatGPT、Claude、Google Gemini 與 Grok 的 Chrome 提示詞圖書館。你可以建立、分類、搜尋及置頂常用模板，使用變數與預設值快速客製內容，再將提示詞插入目前的 AI 對話框中檢查後手動送出。
+### 它解決什麼問題
 
-### 主要功能
+好用的提示詞通常很長。每次分析一檔股票、整理一場會議，你都要找出上次那段文字、複製、貼上，再逐一改掉裡面的名字，還可能漏改一處。
 
-- 在 ChatGPT、Claude、Gemini 與 Grok 共用一套提示詞圖書館
-- 建立、編輯、刪除、分類、搜尋、排序、置頂及複製提示詞
-- 長提示詞可直接展開全文，面板可放大，也可在新分頁開啟完整管理頁
-- 按 Alt+P（macOS 為 Ctrl+Shift+P）快速開關提示詞面板
-- 相容既有的 [變數名稱] 語法
-- 支援 [變數名稱|預設內容]，使用時可沿用或修改預設值
-- 填寫變數時即時預覽完整提示詞，並記住上次填寫的值
-- 編輯框以顏色區分變數名稱與預設內容
+用 AI 提示詞+，會變的地方設成欄位，其他內容固定不動：
+
+1. 在 AI 對話頁按 `Alt+P`（Mac 為 `Ctrl+Shift+P`）
+2. 輸入「財報」，按 `Enter`
+3. 填入「聯發科 2454」，按 `Enter`
+
+完整提示詞就會放進輸入框，由你檢查後再送出。全程不用碰滑鼠，下次還會帶入你上次填的內容。
+
+**適合你：** 每週會重複做類似的分析、寫作或整理，或同時使用好幾個 AI。
+**可能不需要：** 你只是偶爾問 AI 幾個問題，或只用一個平台而且它內建的功能已經夠用。
+
+### 安裝後就能用的 10 個範例
+
+| 投資研究 | 閱讀學習 | 工作效率 |
+| --- | --- | --- |
+| 財報重點拆解 | 長文抓重點 | 會議記錄變待辦 |
+| 個股多空對照 | 用白話教我 | 難回的訊息幫我回 |
+| 新聞影響判讀 | | 幫我的計畫挑毛病 |
+| | | 翻譯成自然的語氣 |
+| | | Excel 公式產生器 |
+
+每個欄位都有預設值，不填也能直接插入。投資類範例會要求 AI 附上出處、不給買賣建議；AI 仍可能出錯，重要數字請自行查證。
+
+### 做一個自己的提示詞
+
+把會變的地方用中括號包起來，直線後面是預設值：
+
+```text
+請比較 [公司A|台積電] 和 [公司B|聯電] 最近一季的毛利率，並說明差異原因。
+```
+
+![填寫欄位時，下方即時顯示完整提示詞](screenshot/zh-tw-04-variable-colors.png)
+
+### 其他功能
+
+- 搜尋、分類、置頂、排序、建立副本
+- 欄位可貼上多行內容（`Shift+Enter` 換行），並即時預覽完整提示詞
+- 插入時保留你已經打好的草稿與附件，不會自動送出
 - 匯入與匯出 JSON 備份
-- 插入時保留目前草稿與附件
-- 不會自動按下 AI 平台送出鍵，由使用者檢查後手動送出
-- 提供繁體中文與英文介面
+- 繁體中文與英文介面
 
-### 完整提示詞庫（可匯入）
+### 你的資料留在自己的電腦
 
-下載完整 JSON 後，在擴充功能中使用「匯入」：
+提示詞只存在瀏覽器本機，沒有帳號、沒有後端、沒有追蹤。一般權限只要求 `storage`，網站權限僅限上述四個平台。詳見[隱私權政策](#privacy-policy)，程式碼也全部公開在這裡。
 
-- 一鍵下載最新版：https://github.com/GsirGinRay/ai-prompts-plus/releases/download/prompt-library/ai-prompts-plus-full.json
-- 檔案：[library/ai-prompts-plus-full.json](./library/ai-prompts-plus-full.json)
-- Raw：https://raw.githubusercontent.com/GsirGinRay/ai-prompts-plus/master/library/ai-prompts-plus-full.json
+### 需要更多提示詞？
 
-此檔為官方提示詞庫格式（含版本號與每則提示詞的 sourceId），由 `prompt-library/library.json` 產生，與 Skool 課程內容完全一致。重複匯入會更新既有的官方提示詞，不會建立重複副本，也不會刪除你自己的提示詞。
+[下載完整提示詞庫](https://github.com/GsirGinRay/ai-prompts-plus/releases/download/prompt-library/ai-prompts-plus-full.json)，再到擴充功能按「匯入提示詞」。內容涵蓋投資、工作、學習與創作，目前為中文版。重複匯入只會更新官方提示詞，不會動到你自己建立的內容。
 
+也可以加入 [AI 投資學院+ 免費社群](https://link.brain168.com/ai-invest)，交流用法。
 
-### 使用方式
+### 問題與建議
 
-1. 點擊擴充功能圖示，建立一則提示詞。
-2. 選取需要替換的文字並點擊「設為變數」，或直接輸入 [名稱]、[名稱|預設內容]。
-3. 前往支援的 AI 平台，點擊輸入框附近的「提示詞」按鈕。
-4. 選擇模板並填寫變數。
-5. 點擊「插入提示詞」，檢查、修改或加入附件後，再自行送出。
-
-變數範例：
-
-    請為 [產品名稱] 撰寫一篇面向 [目標客群|新手使用者] 的介紹。
-
-### 開發版本安裝
-
-1. 下載或 clone 此專案。
-2. 前往 chrome://extensions/。
-3. 開啟「開發人員模式」。
-4. 點擊「載入未封裝項目」，選擇 GPTprompt/ 資料夾。
-
-### 免費提示詞社群
-
-AI 投資學院+ 社群提供涵蓋工作、學習與創作等場景的 100+ 精選提示詞，並持續更新：
-
-[加入 AI 投資學院+](https://link.brain168.com/ai-invest)
+歡迎到 [Issues](https://github.com/GsirGinRay/ai-prompts-plus/issues) 回報。如果它替你省下時間，請給一顆 ⭐，讓更多人找得到它。
 
 ## English
 
-AI Prompts+ is a Chrome prompt library for ChatGPT, Claude, Google Gemini, and Grok. Create, categorize, search, and pin reusable templates; customize them with variables and optional defaults; then insert prompts into the active AI composer for review before manually sending.
+**Run the same analysis next time by changing one word.**
+Open your own prompts right beside the composer in ChatGPT, Claude, Gemini, and Grok.
 
-### Key features
+[**Add to Chrome (free)**](https://chromewebstore.google.com/detail/ai-%E6%8F%90%E7%A4%BA%E8%A9%9E%2B/dpdaigiggolhaicbejodcglmmifenlaf)
 
-- Use one prompt library across ChatGPT, Claude, Gemini, and Grok
-- Create, edit, delete, categorize, search, sort, pin, and duplicate prompts
-- Expand long prompts in place, widen the panel, or open a full-page manager in a new tab
-- Press Alt+P (Ctrl+Shift+P on macOS) to open or close the prompt panel
-- Recognize existing [variable] syntax
-- Support optional defaults with [variable|default content]
-- Preview the full prompt while filling variables, with the last values remembered
-- Color-code variable names and default content in the editor
-- Import and export JSON backups
-- Preserve the current draft and attachments when inserting
-- Never press the AI platform send button automatically
-- Provide Traditional Chinese and English interfaces
+![Press Alt+P, search for "earn", type Apple, and press Enter to insert](screenshot/en-demo.gif)
 
-### How to use
+### The problem it solves
 
-1. Click the extension icon and create a prompt.
-2. Select replaceable text and choose “Set as Variable,” or type [name] or [name|default content] directly.
-3. Open a supported AI platform and click the “Prompts” button near its composer.
-4. Choose a template and complete any variables.
-5. Click “Insert Prompt,” review or edit it, add attachments if needed, and send it manually.
+Good prompts are long. Reusing one means finding it, copying it, and changing every name inside it, usually missing one.
 
-Variable example:
+AI Prompts+ turns the parts that change into fields and leaves the rest alone:
 
-    Write an introduction for [product name] aimed at [target audience|new users].
+1. Press `Alt+P` (`Ctrl+Shift+P` on Mac) on any supported AI site
+2. Type "earnings" and press `Enter`
+3. Type "Apple" and press `Enter`
 
-### Install the development version
+The full prompt lands in the composer for you to review and send. You never touch the mouse, and your last values are filled in next time.
 
-1. Download or clone this repository.
-2. Open chrome://extensions/.
-3. Enable Developer mode.
-4. Select “Load unpacked” and choose the GPTprompt/ folder.
+**A good fit if** you repeat similar research, writing, or summaries every week, or switch between several AI tools.
+**You may not need it if** you only ask the occasional question, or one platform's built-in features already cover you.
 
-### Free prompt community
+### Make your own
 
-The AI Investment Academy+ community shares 100+ curated prompts for work, learning, and creative projects, with new resources added over time:
+Put square brackets around whatever changes. Text after the bar is the default:
 
-[Join AI Investment Academy+](https://link.brain168.com/ai-invest)
+```text
+Compare the latest gross margin of [company A|Apple] and [company B|Microsoft], and explain the difference.
+```
+
+![Fields with a live preview of the full prompt](screenshot/en-04-variable-colors.png)
+
+### Also included
+
+- 10 starter prompts that work without filling anything in
+- Search, categories, pinning, sorting, and duplicates
+- Multi-line fields (`Shift+Enter`) with a live preview of the full prompt
+- Your draft and attachments stay in place, and nothing is ever sent for you
+- JSON import and export
+- English and Traditional Chinese interface
+
+Prompts stay in your browser: no account, no backend, no tracking. See the [Privacy Policy](#privacy-policy). The larger downloadable prompt library is currently in Chinese only.
+
+If it saves you time, a ⭐ helps others find it. Bugs and ideas are welcome in [Issues](https://github.com/GsirGinRay/ai-prompts-plus/issues).
+
+## 開發 / Development
+
+No build step. Clone the repository, open `chrome://extensions/`, enable Developer mode, choose “Load unpacked,” and select `GPTprompt/`.
+
+```bash
+node --test tests/*.test.js
+```
 
 ## Privacy Policy
 
@@ -135,38 +153,8 @@ Questions may be submitted through [GitHub Issues](https://github.com/GsirGinRay
 
 ## Changelog / 更新日誌
 
-### v2.0.10 — 2026-10-13
-
-- Fixed typing and pasting in the prompt panel being redirected into the ChatGPT composer / 修正在 ChatGPT 新增提示詞時，輸入的標題與貼上內容跑到聊天框的問題
-- Added "Show full text" for long prompts, a wide panel mode, and a live full-prompt preview while filling variables / 新增長提示詞「展開全文」、面板放大模式，以及填寫變數時即時預覽完整提示詞
-- The prompt editor now grows with its content; the popup uses the same black theme as the panel / 編輯框隨內容自動長高；彈出視窗改用與面板一致的黑色主題
-- Fixed the prompt button placement on logged-out ChatGPT / 修正 ChatGPT 未登入時提示詞按鈕擠在輸入框內的問題
-- Added the Alt+P shortcut, category filters, sorting, prompt duplication, remembered variable values, and a full-page manager / 新增 Alt+P 快捷鍵、分類篩選、排序、建立副本、記住變數值，以及在新分頁開啟完整管理頁
-
-### v2.0.9 — 2026-08-28
-
-- Bumped the release version above the previously uploaded 2.0.8 package.
-- Added a local minimum-version guard to prevent rejected Web Store uploads.
-
-### v2.0.8 — 2026-08-28
-
-- Fixed the Chrome Web Store release package so the background prompt store is always included.
-- Added release-package dependency validation and a background response timeout.
-- Added official prompt library update support.
-
-### v2.0.7 — 2026-08-10
-
-- Added localized Chrome Web Store metadata for Traditional Chinese and English / 新增 Chrome Web Store 繁體中文與英文多語系資訊
-- Added optional variable defaults and editor color highlighting / 新增變數預設值語法與編輯器顏色提示
-- Fixed focus and insertion behavior on all supported AI platforms / 修復四個 AI 平台的欄位焦點與插入行為
-- Preserved drafts and attachments during insertion / 插入提示詞時保留現有草稿與附件
-- Standardized manual sending on every platform / 所有平台統一由使用者檢查後手動送出
-- Improved panel isolation, safety, import validation, and performance / 強化面板隔離、安全性、匯入驗證與效能
-
-See [CHANGELOG.md](CHANGELOG.md) for previous releases.
+See [CHANGELOG.md](CHANGELOG.md).
 
 ## License / 授權
 
 [MIT License](LICENSE)
-
-Made with ❤️ for better AI conversations.

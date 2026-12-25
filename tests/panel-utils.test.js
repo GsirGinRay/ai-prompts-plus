@@ -273,3 +273,10 @@ test('deleting a prompt also clears its remembered variable values', () => {
   assert.equal((contentJs.match(/await variableHistory\.remove\(/g) || []).length, 2);
   assert.match(popupJs, /await variableHistory\.remove\(id\)/);
 });
+
+test('Shift+Enter adds a line instead of submitting a variable field', () => {
+  const { isSubmitKey } = require('../GPTprompt/panel-utils.js');
+  assert.equal(isSubmitKey({ key: 'Enter' }), true);
+  assert.equal(isSubmitKey({ key: 'Enter', shiftKey: true }), false);
+  assert.equal(isSubmitKey({ key: 'Enter', isComposing: true }), false);
+});
