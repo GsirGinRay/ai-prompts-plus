@@ -146,3 +146,101 @@
 - **買東西前的深度比較**（skool-10-003）：[有評分表的深度研究](https://github.com/openai/openai-cookbook/blob/main/examples/chatgpt/chatgpt_prompt_guide/chatgpt_prompt_guide.md)，78,714  星（整個收藏庫的星數，不是單則），授權：MIT - https://github.com/openai/openai-cookbook/blob/main/LICENSE
 - **報告送出前的挑錯**（skool-10-010）：[報告送出前的挑錯審查](https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/validate-data/SKILL.md)，38,611  星（整個收藏庫的星數，不是單則），授權：Apache-2.0 - https://github.com/anthropics/knowledge-work-plugins/blob/main/LICENSE
 - **論文或報告變成互動網頁**（skool-10-007）：[把論文變成互動網頁](https://news.ycombinator.com/item?id=47195123)，305 分（原站數字）
+
+## 2026-12-26 社群主題清單補充
+
+以下題目來自一份 100 則的社群主題整理。原清單沒有附讚數，所以這裡只列參考頁面，不代表單則熱度；內容全部重新撰寫。
+
+- **自拍變成 3D Q 版頭像**（skool-09-101）：參考主題「Q版3D頭像App圖示」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **照片變成手繪似顏繪**（skool-09-102）：參考主題「韓系似顏繪、手繪水彩插畫」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **撕紙膠帶拼貼**（skool-09-103）：參考主題「手撕貼紙拼貼」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **衝出畫框的 3D 海報**（skool-09-104）：參考主題「3D pop-out海報」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **三格氛圍照**（skool-09-105）：參考主題「三格氛圍照」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **把一個地方變成微縮模型**（skool-09-106）：參考主題「微縮世界Diorama」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **日系電影感海報**（skool-09-107）：參考主題「日系排版海報」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **時尚雜誌混搭拼貼**（skool-09-108）：參考主題「混合媒體拼貼」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **台灣旅行拼貼海報**（skool-09-109）：參考主題「台灣旅遊拼貼」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **一張主照加八張小照**（skool-09-110）：參考主題「AI網紅九宮格」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **活動海報：日期一眼看到**（skool-09-111）：參考主題「活動像素海報」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **新版長輩圖：每日問候圖**（skool-09-112）：參考主題「城市日曆問候圖」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **字裡面有風景的海報**（skool-09-113）：參考主題「鏤空字體海報」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **把自己變成吊卡玩具**（skool-09-114）：參考主題「可動人偶吊卡」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **潮流風手機桌布**（skool-09-115）：參考主題「潮酷手機桌布」，[參考頁面](https://youngmd.tw/gemini-gpt-image-prompts.html)
+- **寫一篇讓人看得完的長文**（skool-05-101）：參考主題「長文撰寫」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **電子報：開頭、三個重點、收尾**（skool-05-102）：參考主題「電子報」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **校對潤飾：只改該改的**（skool-05-103）：參考主題「草稿潤飾、校對找錯」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **同一段話：換語氣、縮短或擴寫**（skool-05-104）：參考主題「換語氣改寫、長文縮短、重點擴寫」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **新聞稿：媒體看得懂的版本**（skool-05-105）：參考主題「新聞稿」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **商品介紹：先講客人的困擾**（skool-05-106）：參考主題「產品描述」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **標題和開頭各 10 句**（skool-05-107）：參考主題「標題產生器、爆款鉤子10句」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)、[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **故事開頭：讓人想看下一段**（skool-05-108）：參考主題「故事開頭」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **提示詞優化器：幫我改好這段指令**（skool-06-101）：參考主題「萬用公式、提示詞優化器、Claude XML結構」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)、[參考頁面](https://www.instagram.com/p/DZCeUvBJJTY/)
+- **Threads 短文：三個切角**（skool-05-109）：參考主題「Threads貼文」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **IG 輪播貼文：每張只講一件事**（skool-05-110）：參考主題「IG貼文+hashtag」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **LinkedIn 貼文：講經驗，不說教**（skool-05-111）：參考主題「LinkedIn貼文」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **三封信的銷售流程**（skool-05-112）：參考主題「三封Email序列」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **廣告文案 A/B 測試**（skool-05-113）：參考主題「廣告文案A/B」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **直播流程：每一段都有理由留下來**（skool-05-114）：參考主題「直播腳本大綱」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **回留言：像真人，不像客服**（skool-05-115）：參考主題「留言回覆模板」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **競品分析：找出我能站的位置**（skool-07-101）：參考主題「競品分析」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **SEO 文章大綱：先懂搜尋的人**（skool-05-116）：參考主題「SEO文章大綱」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **30 天社群月曆**（skool-05-117）：參考主題「社群月曆」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **負評回覆：給對方看，也給路人看**（skool-07-102）：參考主題「危機回覆」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **四因子台股回測：不只列名單**（skool-03-101）：參考主題「四因子回測」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **便宜又會賺錢：價值品質篩選**（skool-02-101）：參考主題「價值品質篩選」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **營收成長加股價轉強：兩段式篩選**（skool-02-102）：參考主題「營收動能篩選、兩段式流程」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **投信連買：看清楚買多重**（skool-03-102）：參考主題「投信連買」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **五面向評分：價值、成長、籌碼、動能、股利**（skool-03-103）：參考主題「排名複合選股、五面向評分」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **持股健檢：五項紅黃綠燈**（skool-03-104）：參考主題「財報健檢」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **盤前筆記：先寫判斷和推翻條件**（skool-02-103）：參考主題「盤前判斷」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **個股覆盤：為什麼會選到它**（skool-03-105）：參考主題「個股案例覆盤」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **白話條件變成 XQ 選股腳本**（skool-03-106）：參考主題「XQ XS選股腳本」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **把模糊想法變成可以回測的規則**（skool-03-107）：參考主題「策略量化翻譯」，[參考頁面](https://finlab.finance/blog/ai-stock-picking-prompts-backtest)
+- **30 分鐘看懂一個新主題**（skool-10-101）：參考主題「深度研究brief」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **今天先做這三件事**（skool-06-102）：參考主題「每日規劃」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **一週專心工作時間表**（skool-06-103）：參考主題「深度工作系統」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **亂七八糟的文字變成表格**（skool-06-104）：參考主題「資料整理表格」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **一分鐘看懂的心智圖大綱**（skool-06-105）：參考主題「心智圖大綱」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **10 頁簡報大綱**（skool-07-103）：參考主題「簡報大綱」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **很難決定時：把選項攤開來比**（skool-06-106）：參考主題「決策矩陣、生活決策」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)、[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **把做事方法寫成 SOP**（skool-06-107）：參考主題「SOP撰寫」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **筆記整理：以後找得到**（skool-06-108）：參考主題「第二大腦整理」，[參考頁面](https://www.bnext.com.tw/article/91079/17-essential-ai-prompts)
+- **幫我出一份考卷**（skool-06-109）：參考主題「考試出題」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **陪我練英文情境對話**（skool-06-110）：參考主題「英文情境對話」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **考前讀書計畫：排得進去、也會複習**（skool-06-111）：參考主題「讀書計畫」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **論文值不值得相信**（skool-10-102）：參考主題「論文摘要批判」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **把一件事整理成時間軸**（skool-10-103）：參考主題「歷史時間軸」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **需求拆成可以開工的任務**（skool-04-101）：參考主題「需求拆解」，[參考頁面](https://www.instagram.com/p/DZCeUvBJJTY/)
+- **幫這段程式補測試**（skool-04-102）：參考主題「測試案例產生」，[參考頁面](https://www.instagram.com/p/DZCeUvBJJTY/)
+- **重構：變好讀，但行為不變**（skool-04-103）：參考主題「重構建議」，[參考頁面](https://www.instagram.com/p/DZCeUvBJJTY/)
+- **用白話寫 SQL 查詢**（skool-04-104）：參考主題「SQL查詢」，[參考頁面](https://www.instagram.com/p/DZCeUvBJJTY/)
+- **寫一份看得懂的 README**（skool-04-105）：參考主題「文件產生」，[參考頁面](https://www.instagram.com/p/DZCeUvBJJTY/)
+- **旅遊行程：順路、不趕、有備案**（skool-08-101）：參考主題「旅遊行程」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **增肌課表：照你的器材和時間排**（skool-08-102）：參考主題「健身計畫」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+- **送禮不踩雷**（skool-08-103）：參考主題「送禮建議」，[參考頁面](https://insparklab.com/tech-trend/ai-prompt-templates/)
+
+清單中另外 23 個主題，已由既有提示詞涵蓋：
+
+- 1:7個人公仔 → 照片變成桌上公仔（skool-09-041）
+- 專屬LINE貼圖 → 九格貼圖：同一個角色（skool-09-011）
+- 文字破框海報 → 文字破框：上原圖、下海報（skool-09-056）
+- 寵物公仔 → 照片變成桌上公仔（skool-09-041）
+- 去AI味 → ⭐ 去掉 AI 味，但不改你的意思（skool-05-041）
+- 摘要三層 → 長文件快速抓重點（skool-06-004）
+- 反方觀點 → ⭐ 拆掉好人濾鏡（skool-07-015）
+- 短影音腳本30秒 → 短影音腳本：前 2 秒就有畫面（skool-05-002）
+- 受眾痛點挖掘 → 從顧客留言找出會賣的句子（skool-05-045）
+- YouTube標題縮圖字 → YouTube 縮圖：會讓人點的表情與構圖（skool-09-012）
+- 董監增持 → 台股董監集體增持與題材線索分析（skool-02-014）
+- 回測過擬合檢查 → 回測風控官：專門找理由否決你的回測（skool-03-034）
+- 新聞影響評估 → 財經新聞：事實、猜測、市場早知道的（skool-02-006）
+- 會議紀錄 → ⭐ 會議記錄變成待辦（skool-06-003）
+- Email三版 → 難回的訊息幫我回（skool-06-045）
+- 費曼教學 → 教會 AI 這個小一生（skool-06-043）
+- 蘇格拉底提問 → 一次只問一題的家教（skool-06-017）
+- 程式概念圖解 → 國中生也看得懂的一頁圖解（skool-06-002）
+- 單字記憶法 → 英文單字的原始畫面（skool-06-009）
+- 學習覆盤 → 只考我弱點的題庫（skool-06-006）
+- 程式碼審查 → 程式碼驗收：假裝不是我寫的（skool-04-016）
+- 除錯助手 → Debug：先找原因再改（skool-04-003）
+- 菜單規劃 → 冰箱有什麼就煮什麼：一週晚餐（skool-08-002）
