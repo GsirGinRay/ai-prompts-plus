@@ -1,6 +1,6 @@
 # 提示詞來源清單
 
-只收錄做法，內容都重新撰寫。互動數是 2026-12-25 查到的數字，會變動。
+只收錄做法，內容都重新撰寫。互動數是 2026-12-25 到 26 日查到的數字，會變動。
 
 - 原站數字：在貼文或文章所在的網站看到。
 - 轉述：來自新聞或彙整站，沒有打開原貼文。
@@ -98,9 +98,11 @@
 
 ## 健康與生活
 
+- **⭐ 我是誰：讓 AI 向陌生人介紹我**（skool-08-040）：[讓我大哭的指令](https://www.threads.com/@heri_fernando/post/DgBWM53k_p0)，4.9K 讚、1K 收藏（原站數字）；[GPT 指令大哭](https://www.threads.com/@uu0713_/post/DgKDZXdPheV)，3.7K 讚、807 收藏（原站數字）
+- **⭐ 年底了，讓 AI 寫一封信給我**（skool-08-043）：[年底寫一封信給我](https://www.threads.com/@miffy__0121/post/DhVwFu8EtK7)，一天 50.1 萬次觀看、2.4K 讚（原站數字）
+- **前世今生：寫給我的故事**（skool-08-041）：[用 GPT 算前世今生](https://www.threads.com/@sweet949949/post/DYPZV9FCfLV)，5.1K 讚、1.2K 收藏（原站數字）；[阿卡西紀錄](https://www.threads.com/@carlin307/post/DYQDmpBk4fu)，3.6K 讚、1.1K 收藏（原站數字）
 - **⭐ 我的錢花去哪了**（skool-08-014）：[我的錢花去哪了](https://claude.com/resources/articles/introducing-personal-finance-in-claude)，218 分, 214 留言（原站數字）
 - **⭐ 簽名前：合約白話翻譯**（skool-08-038）：[合約條款白話翻譯](https://github.com/danielmiessler/Fabric/blob/main/data/patterns/explain_terms_and_conditions/system.md)，45,024  星（整個收藏庫的星數，不是單則），授權：MIT - https://github.com/danielmiessler/Fabric/blob/main/LICENSE
-- **AI 眼中，我不知道的自己**（skool-08-040）：[AI 眼中我不知道的自己](https://www.techradar.com/computing/artificial-intelligence/new-chatgpt-prompt-goes-viral-with-sam-altmans-approval)，10K 讚 and 1.8K 留言, as reported by TechRadar（媒體或彙整站轉述）
 - **帳單逐條抓錯**（skool-08-037）：[帳單逐條抓錯](https://shawnos.ai/blog/claude-daily-2026-07-27)，1,998 讚, 89 留言, as quoted by the recap（媒體或彙整站轉述）；[帳單抓錯與申訴信](https://buttondown.com/ai-signal/archive/ai-signal-july-28-2026/)，Score: 2503 (AI Signal digest)（媒體或彙整站轉述）
 - **裝潢報價單比一比**（skool-08-039）：[裝潢報價單比價](https://github.com/f/prompts.chat/blob/main/prompts.csv)，181,480  星（整個收藏庫的星數，不是單則），授權：CC0-1.0 for prompt text - https://github.com/f/prompts.chat/blob/main/LICENSE-CC0
 - **亂到不知從何開始？一步一步帶我收**（skool-08-012）：[先問我再教我收拾](https://www.gizmodo.jp/article/clean-my-scattered-room-using-chatgpt/)，1,226 Hatena 書籤; page counter shows 441,417（原站數字）
@@ -110,6 +112,16 @@
 
 ## 創意與設計
 
+- **⭐ 照片變成手繪桌布**（skool-09-049）：[極簡手繪紙感插畫](https://www.threads.com/@yan_tinn/post/DermALAGSsW)，230 萬次觀看、22.1K 讚、19.5K 收藏（原站數字）
+- **⭐ 髮型分析：哪種適合我**（skool-09-050）：[髮型、色彩與妝容分析](https://www.threads.com/@yj_12.5/post/DXf981LkRu5)，230 萬次觀看、32.3K 讚、35.8K 分享、14K 收藏（原站數字）
+- **個人色彩分析：穿什麼顏色好看**（skool-09-058）：[髮型、色彩與妝容分析](https://www.threads.com/@yj_12.5/post/DXf981LkRu5)，同上一則貼文，32.3K 讚（原站數字）
+- **⭐ 跟我最像的動物**（skool-09-051）：[跟自己最像的動物](https://www.threads.com/@snowyeve_kl/post/DhIPu_CkZn5)，1.4K 讚、1.3K 留言、1.9K 分享（原站數字）
+- **⭐ 專業修圖，但還是我本人**（skool-09-052）：[10 個修圖提示詞](https://www.threads.com/@beijin52699/post/DgMKWh-EuYJ)，220 萬次觀看、33.8K 讚、46.4K 收藏（原站數字）
+- **⭐ 普通照片變成電影感大片**（skool-09-053）：[讓照片更好看的 5 個提示詞](https://www.threads.com/@bibi._.0614/post/DgM9j4PmB7j)，220 萬次觀看、42.3K 讚、32.8K 收藏（原站數字）
+- **⭐ 自拍變成專業形象照**（skool-09-054）：[AI 做證件照](https://www.threads.com/@xieyutang3/post/DOPYILokiqA)，25.1K 讚、1.8K 收藏（原站數字）；[LinkedIn 形象照](https://www.threads.com/@wei_yin_/post/DN7tH9okmNv)，5.8K 讚、5.4K 收藏（原站數字）
+- **⭐ 側臉剪影裡的世界**（skool-09-055）：[側臉剪影史詩海報](https://www.threads.com/@lisa_su.0/post/DXqSsltETmT)，200 萬次觀看、50.5K 讚、13.3K 收藏（原站數字）
+- **文字破框：上原圖、下海報**（skool-09-056）：[文字破框海報](https://www.threads.com/@jenniferzhao08/post/DhMhasmHscC)，五天 28.2 萬次觀看、5.2K 讚、4.6K 收藏（原站數字）
+- **在照片上寫滿小碎念**（skool-09-057）：[ChatGPT 指令整理串](https://www.threads.com/@jamiee._c/post/DX9f_B_Dsi0)，整串 550 萬次觀看、94.5K 讚、57.7K 收藏；這一則 1.1K 讚（原站數字）
 - **⭐ 如果我活在 80 年代**（skool-09-039）：[如果我活在 80 年代](https://digg.com/tech/cc69213d-9bb3-44f0-9758-6ac29701a6c8)，34.5K 讚, 6.4K 收藏, 4.7K reposts, 2.5M combined 次觀看（媒體或彙整站轉述）
 - **⭐ 老照片修復上色**（skool-09-042）：[老照片修復上色](https://github.com/PicoTrex/Awesome-Nano-Banana-images/blob/main/README_en.md)，24,311  星（整個收藏庫的星數，不是單則），授權：Apache-2.0 on the repo: https://github.com/PicoTrex/Awesome-Nano-Banana-images/blob/main/LICENSE (prompts were written by X users; repo licence may not cover them)
 - **越醜越好笑：小畫家亂畫版**（skool-09-040）：[小畫家滑鼠亂畫版](https://www.wikitree.co.kr/articles/1135106)，X English-translation post: over 6.1 million 次觀看, over 12,000 讚, over 4,400 retweets, as reported by WIKITREE. No figure given for the original Threads post.（媒體或彙整站轉述）
