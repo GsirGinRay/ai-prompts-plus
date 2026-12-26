@@ -12,6 +12,28 @@ const DOWNLOAD_URL = 'https://github.com/GsirGinRay/ai-prompts-plus/releases/dow
 const STORE_URL = 'https://chromewebstore.google.com/detail/ai-%E6%8F%90%E7%A4%BA%E8%A9%9E%2B/dpdaigiggolhaicbejodcglmmifenlaf?hl=zh-TW';
 const USAGE_LINE = '使用方式：複製需要的提示詞；`[欄位|預設內容]` 中直線後方是可直接使用的預設值，可自行替換。插入 AI 平台後請先檢查內容與附件，再手動送出。';
 
+// Quality gate: every prompt must be usable with its fields left untouched.
+function findQualityIssues(prompt) {
+  const issues = [];
+  const fields = [...prompt.content.matchAll(/\[([^\]]+)\]/g)].map(match => match[1]);
+  const defaults = new Map();
+  for (const field of fields) {
+    const [name, ...rest] = field.split('|');
+    if (rest.length > 1) issues.push(`field "${name}" contains more than one "|"`);
+    if (rest.length > 0) defaults.set(name.trim(), rest.join('|').trim());
+  }
+  for (const field of fields) {
+    const name = field.split('|')[0].trim();
+    if (!defaults.get(name)) issues.push(`field "${name}" has no default`);
+  }
+  for (const [name, value] of defaults) {
+    if (/^例如/.test(value)) issues.push(`field "${name}" default is only an example, not usable text`);
+  }
+  if (!prompt.description.trim()) issues.push('description is empty');
+  if (prompt.content.trim().length < 80) issues.push('content is too short to be useful');
+  return [...new Set(issues)];
+}
+
 function readLibrary() {
   const library = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
   if (library.schemaVersion !== 1) throw new Error('Unsupported library schema version.');
@@ -21,13 +43,19 @@ function readLibrary() {
   }
 
   const sourceIds = new Set();
+  const names = new Set();
+  const problems = [];
   for (const prompt of library.prompts) {
     for (const field of ['sourceId', 'lesson', 'name', 'category', 'description', 'content']) {
       if (typeof prompt[field] !== 'string') throw new Error(`${prompt.sourceId || 'Prompt'}: ${field} must be a string.`);
     }
     if (sourceIds.has(prompt.sourceId)) throw new Error(`Duplicate sourceId: ${prompt.sourceId}`);
     sourceIds.add(prompt.sourceId);
+    if (names.has(prompt.name)) problems.push(`${prompt.sourceId}: duplicate name ${prompt.name}`);
+    names.add(prompt.name);
+    for (const issue of findQualityIssues(prompt)) problems.push(`${prompt.sourceId} ${prompt.name}: ${issue}`);
   }
+  if (problems.length > 0) throw new Error(`Prompt quality check failed:\n${problems.join('\n')}`);
   return library;
 }
 
@@ -127,6 +155,10 @@ function writeOutputs(library) {
   }
 }
 
-const library = readLibrary();
-writeOutputs(library);
-console.log(`Built ${library.prompts.length} prompts for library ${library.libraryVersion}.`);
+if (require.main === module) {
+  const library = readLibrary();
+  writeOutputs(library);
+  console.log(`Built ${library.prompts.length} prompts for library ${library.libraryVersion}.`);
+}
+
+module.exports = { findQualityIssues, readLibrary };
